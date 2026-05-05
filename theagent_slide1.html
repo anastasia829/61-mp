@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>The Agent — Slide 1 Cover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 1500px;
+    overflow: hidden;
+    background: #22333B;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .slide {
+    width: 1200px;
+    height: 1500px;
+    position: relative;
+    background: #22333B;
+    overflow: hidden;
+  }
+
+  /* Background texture layers */
+  .bg-layer-1 {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 900px 800px at 85% 15%, rgba(81,111,125,0.28) 0%, transparent 60%);
+  }
+
+  .bg-layer-2 {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 700px 900px at 15% 85%, rgba(26,40,48,0.7) 0%, transparent 55%);
+  }
+
+  .bg-layer-3 {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 500px 500px at 50% 50%, rgba(34,51,59,0.4) 0%, transparent 70%);
+  }
+
+  /* Decorative geometric elements */
+  .deco-top-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 320px;
+    border-left: 3px solid rgba(251,198,49,0.12);
+    border-bottom: 3px solid rgba(251,198,49,0.12);
+    background: rgba(251,198,49,0.03);
+  }
+
+  .deco-top-right-inner {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 200px;
+    height: 200px;
+    border-left: 1px solid rgba(81,111,125,0.2);
+    border-bottom: 1px solid rgba(81,111,125,0.2);
+  }
+
+  .deco-bottom-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 220px;
+    height: 220px;
+    border-right: 2px solid rgba(81,111,125,0.25);
+    border-top: 2px solid rgba(81,111,125,0.25);
+  }
+
+  /* Subtle grid lines */
+  .deco-vline {
+    position: absolute;
+    top: 0;
+    right: 380px;
+    width: 1px;
+    height: 100%;
+    background: rgba(242,241,236,0.04);
+  }
+
+  .deco-hline {
+    position: absolute;
+    left: 0;
+    top: 680px;
+    width: 100%;
+    height: 1px;
+    background: rgba(242,241,236,0.04);
+  }
+
+  /* Main content */
+  .content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    padding: 72px 80px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .logo-box {
+    background: #FFFFFF;
+    padding: 8px 16px 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-the {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 26px;
+    color: #22333B;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-slash {
+    color: #E0DCD1;
+    font-size: 26px;
+    font-weight: 300;
+  }
+
+  .logo-agent {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 26px;
+    color: #22333B;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-tagline {
+    font-size: 18px;
+    color: rgba(242,241,236,0.65);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+
+  .tag-pill {
+    margin-left: auto;
+    background: #516F7D;
+    color: #F2F1EC;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 10px 24px;
+    border-radius: 3px;
+  }
+
+  /* ---- MIDDLE BLOCK ---- */
+  .middle {
+    margin-top: auto;
+    margin-bottom: 0;
+  }
+
+  .eyebrow-rule {
+    width: 96px;
+    height: 6px;
+    background: #FBC631;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow-label {
+    font-size: 22px;
+    font-weight: 500;
+    color: #FBC631;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    margin-bottom: 48px;
+  }
+
+  .headline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 112px;
+    color: #F2F1EC;
+    text-transform: uppercase;
+    line-height: 1.0;
+    letter-spacing: 0.01em;
+    margin-bottom: 0;
+  }
+
+  .headline .accent {
+    color: #FBC631;
+  }
+
+  /* Yellow separator */
+  .yellow-sep {
+    width: 140px;
+    height: 5px;
+    background: #FBC631;
+    margin: 48px 0 44px;
+  }
+
+  /* Body copy */
+  .body-copy {
+    font-size: 28px;
+    color: rgba(242,241,236,0.82);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 760px;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 36px;
+    border-top: 1px solid rgba(242,241,236,0.12);
+  }
+
+  .footer-left {
+    font-size: 20px;
+    color: rgba(242,241,236,0.5);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-cta {
+    background: #FBC631;
+    color: #22333B;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <!-- Background layers -->
+  <div class="bg-layer-1"></div>
+  <div class="bg-layer-2"></div>
+  <div class="bg-layer-3"></div>
+
+  <!-- Decorative elements -->
+  <div class="deco-top-right"></div>
+  <div class="deco-top-right-inner"></div>
+  <div class="deco-bottom-left"></div>
+  <div class="deco-vline"></div>
+  <div class="deco-hline"></div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-box">
+        <span class="logo-the">THE</span>
+        <span class="logo-slash">/</span>
+        <span class="logo-agent">AGENT</span>
+      </div>
+      <span class="logo-tagline">Unleash your style.</span>
+      <span class="tag-pill">Marketplaces</span>
+    </div>
+
+    <!-- Middle block -->
+    <div class="middle">
+      <div class="eyebrow-rule"></div>
+      <div class="eyebrow-label">European Ecommerce · 2025</div>
+
+      <div class="headline">
+        61% OF<br>EUROPE<br><span class="accent">RUNS ON</span><br>MARKET<br>PLACES
+      </div>
+
+      <div class="yellow-sep"></div>
+
+      <div class="body-copy">
+        The channel is gone.<br>Marketplaces are now the infrastructure.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span class="footer-left">Unleash your style.</span>
+      <span class="footer-cta">theagent.com</span>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
